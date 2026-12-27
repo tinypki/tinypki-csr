@@ -24,6 +24,15 @@ test("CSR: no extension for an empty list of alternative names", async () => {
     assert.doesNotMatch(text, /Alternative Name/);
 });
 
+for (const name of ["ml-dsa-65", "ecdsa-p256"]) {
+    test(`CSR: key usage of ${name}`, async () => {
+        const {csr} = await enroll(lib, KEY_ALGORITHMS[name]);
+        const text = openssl("req", "-in", toFile(csr), "-noout", "-text");
+        assert.match(text, /Digital Signature/);
+        assert.equal(text.includes("Key Encipherment"), name !== "ml-dsa-65");
+    });
+}
+
 for (const san of ["a.example", "other:a.example"]) {
     test(`CSR: refuses the alternative name ${san}`, () =>
         assert.rejects(enroll(lib, KEY_ALGORITHMS["ecdsa-p256"], {sans: [san]}), /Invalid subject alternative name/));

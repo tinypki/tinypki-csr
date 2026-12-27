@@ -12,6 +12,9 @@ export const KEY_ALGORITHMS = {
     "ecdsa-p256": {name: "ECDSA", namedCurve: "P-256", hash: "SHA-256"},
     "ecdsa-p384": {name: "ECDSA", namedCurve: "P-384", hash: "SHA-384"},
     "ed25519": {name: "Ed25519"},
+    "ml-dsa-44": {name: "ML-DSA-44"},
+    "ml-dsa-65": {name: "ML-DSA-65"},
+    "ml-dsa-87": {name: "ML-DSA-87"},
     "rsa-2048": rsa("RSASSA-PKCS1-v1_5", 2048, "SHA-256", 32),
     "rsa-pss-2048": rsa("RSA-PSS", 2048, "SHA-256", 32),
 };
