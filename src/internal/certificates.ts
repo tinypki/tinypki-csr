@@ -26,8 +26,11 @@ export function parseCertificateChain(pemChain: string): { der: Bytes; certifica
 async function getPublicKey(privateKey: Bytes, algorithm: KeyAlgorithm): Promise<Bytes> {
     const key = await crypto.subtle.importKey("pkcs8", privateKey, algorithm, true, ["sign"]);
     // a JWK is the only way from a private key to the public one
-    const {kty, crv, x, y, n, e} = await crypto.subtle.exportKey("jwk", key);
-    const publicKey = await crypto.subtle.importKey("jwk", {kty, crv, x, y, n, e}, algorithm, true, ["verify"]);
+    const jwk = await crypto.subtle.exportKey("jwk", key) as JsonWebKey & { pub?: string };
+    const {kty, alg, crv, x, y, n, e, pub} = jwk;
+    // ML-DSA (RFC 9964) has the public key in "pub", and needs "alg"
+    const publicJWK = kty === "AKP" ? {kty, alg, pub} : {kty, crv, x, y, n, e};
+    const publicKey = await crypto.subtle.importKey("jwk", publicJWK, algorithm, true, ["verify"]);
     const {subjectPublicKey} = AsnConvert.parse(await crypto.subtle.exportKey("spki", publicKey), SubjectPublicKeyInfo);
     return new Uint8Array(subjectPublicKey);
 }

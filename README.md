@@ -3,7 +3,7 @@
 A part of TinyPKI project, with the intention to facilitate higher adoption of mTLS.
 
 ## Features
-* Client-side PKCS#10 Certificate Signing Request (CSR) generation using Web Crypto API key pairs (supported: RSA/ECDSA/Ed25519);
+* Client-side PKCS#10 Certificate Signing Request (CSR) generation using Web Crypto API key pairs (supported: RSA/ECDSA/Ed25519, and ML-DSA where the browser has it);
 * Bundling PEM certificate chain and private key together into PKCS#12 container (`.P12` or `.PFX` file);
 
 ## Demo

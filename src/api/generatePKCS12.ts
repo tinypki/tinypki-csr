@@ -8,7 +8,7 @@ type Base64EncodedDER = string;
 
 export interface IGeneratePKCS12Params {
     /** the algorithm that the key pair was generated with */
-    algorithm: RsaHashedKeyGenParams | EcKeyGenParams | { name: "Ed25519" }
+    algorithm: RsaHashedKeyGenParams | EcKeyGenParams | { name: "Ed25519" | "ML-DSA-44" | "ML-DSA-65" | "ML-DSA-87" }
     certChainPEM: PEMString
     privKeyDERB64: Base64EncodedDER
     pkcs12Password: string

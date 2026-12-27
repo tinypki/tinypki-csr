@@ -4,6 +4,7 @@ import {JsonGeneralName} from "@peculiar/x509";
 export interface IGenerateCSRParams {
     keys: CryptoKeyPair
     algorithm: RsaHashedKeyGenParams | RsaPssParams | EcKeyGenParams | EcdsaParams
+        | { name: "Ed25519" | "ML-DSA-44" | "ML-DSA-65" | "ML-DSA-87" }
     subjectName: Record<string, string[]>[]
     subjectAltNames: string[]
 }
@@ -52,7 +53,9 @@ export async function generateCSR({
         keys,
         signingAlgorithm: algorithm,
         extensions: [
-            new x509.KeyUsagesExtension(x509.KeyUsageFlags.digitalSignature | x509.KeyUsageFlags.keyEncipherment),
+            // ML-DSA keys can only sign, and RFC 9881 forbids anything else
+            new x509.KeyUsagesExtension(algorithm.name.startsWith("ML-DSA-") ? x509.KeyUsageFlags.digitalSignature
+                : x509.KeyUsageFlags.digitalSignature | x509.KeyUsageFlags.keyEncipherment),
             // the extension isn't allowed to be empty
             ...(sansExtValues.length ? [new x509.SubjectAlternativeNameExtension(sansExtValues)] : [])
         ],
