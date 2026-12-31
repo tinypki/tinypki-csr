@@ -33,6 +33,17 @@ for (const name of ["ml-dsa-65", "ecdsa-p256"]) {
     });
 }
 
+/** The alternative names in a CSR, as OpenSSL writes them */
+async function namesInCSR(sans) {
+    const {csr} = await enroll(lib, KEY_ALGORITHMS["ecdsa-p256"], {sans});
+    return openssl("req", "-in", toFile(csr), "-noout", "-text").match(/Alternative Name:\s*\n\s*(.+)/)[1];
+}
+
+test("CSR: uri: and url: are the same", async () => {
+    assert.equal(await namesInCSR(["uri:https://x.example/a:b", "url:https://y.example/"]),
+        "URI:https://x.example/a:b, URI:https://y.example/");
+});
+
 for (const san of ["a.example", "other:a.example"]) {
     test(`CSR: refuses the alternative name ${san}`, () =>
         assert.rejects(enroll(lib, KEY_ALGORITHMS["ecdsa-p256"], {sans: [san]}), /Invalid subject alternative name/));
