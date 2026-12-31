@@ -86,7 +86,7 @@
          * } from "@tinypki/tinypki-csr";
          *
          * const keys = await crypto.subtle.generateKey(alg, true, ["sign", "verify"]);
-         * const privKeyDERB64 = exportKeyDERB64(keys.privateKey);
+         * const privKeyDERB64 = await exportKeyDERB64(keys.privateKey);
          * // ...
          *
          * although the actual usage pattern is the same across both library formats.
