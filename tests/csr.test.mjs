@@ -64,6 +64,30 @@ test("CSR: values of the subject are written as they are", async () => {
     }
 });
 
+test("CSR: chosen key usages", async () => {
+    const algorithm = KEY_ALGORITHMS["ecdsa-p256"];
+    const keys = await crypto.subtle.generateKey(algorithm, true, ["sign", "verify"]);
+    const text = async (options) => openssl("req", "-noout", "-text", "-in",
+        toFile(await lib.generateCSR({keys, algorithm, subjectName: [{CN: "a"}], subjectAltNames: [], ...options})));
+
+    const chosen = await text({keyUsages: ["digitalSignature", "keyAgreement"], extendedKeyUsages: ["clientAuth", "serverAuth", "1.2.3.4"]});
+    assert.match(chosen, /X509v3 Key Usage:\s*\n\s*Digital Signature, Key Agreement\n/);
+    assert.match(chosen, /Extended Key Usage:\s*\n\s*TLS Web Client Authentication, TLS Web Server Authentication, 1\.2\.3\.4\n/);
+
+    const usual = await text({});
+    assert.match(usual, /X509v3 Key Usage:\s*\n\s*Digital Signature\n/);
+    assert.doesNotMatch(usual, /Extended/);
+    assert.doesNotMatch(await text({keyUsages: [], extendedKeyUsages: []}), /Key Usage/);
+
+    for (const usage of ["DigitalSignature", "1", "toString"]) {
+        await assert.rejects(text({keyUsages: [usage]}), /Invalid key usage/);
+    }
+
+    for (const usage of ["client", "toString", "1.2.x"]) {
+        await assert.rejects(text({extendedKeyUsages: [usage]}), /Invalid extended key usage/);
+    }
+});
+
 /** The alternative names in a CSR, as OpenSSL writes them */
 async function namesInCSR(sans) {
     const {csr} = await enroll(lib, KEY_ALGORITHMS["ecdsa-p256"], {sans});

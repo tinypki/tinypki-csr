@@ -16,3 +16,7 @@ const pkcs12 = await generatePKCS12({
 });
 savePKCS12BufferAsFile({buffer: base64ToBuffer(pkcs12), targetName: "bundle.p12"});
 await generateSelfSignedCert({keys, algorithm: {name: "Ed25519"}});
+await generateCSR({
+    keys, algorithm: {name: "Ed25519"}, subjectName: [], subjectAltNames: [],
+    keyUsages: ["digitalSignature"], extendedKeyUsages: ["clientAuth", "1.3.6.1.4.1.311.20.2.2"],
+});

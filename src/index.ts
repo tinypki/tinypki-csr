@@ -14,6 +14,7 @@ import type {KeyPairAlgorithm, SigningAlgorithm} from "./api/algorithms.js";
 import type {IGenerateCSRParams} from "./api/generateCSR.js";
 import type {IGeneratePKCS12Params} from "./api/generatePKCS12.js";
 import type {IGenerateSelfSignedCertParams} from "./api/generateSelfSignedCert.js";
+import type {ExtendedKeyUsage, KeyUsage} from "./internal/keyUsages.js";
 
 import {exportKeyDERB64} from "./api/exportKeyDERB64.js";
 import {generateCSR} from "./api/generateCSR.js";
@@ -26,7 +27,9 @@ export type {
     IGenerateCSRParams,
     IGeneratePKCS12Params,
     IGenerateSelfSignedCertParams,
+    ExtendedKeyUsage,
     KeyPairAlgorithm,
+    KeyUsage,
     SigningAlgorithm,
 };
 
