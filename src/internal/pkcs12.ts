@@ -25,6 +25,7 @@ export type PKCS12Algorithm = typeof PKCS12_ALGORITHMS[number];
 const ITERATIONS = 50_000;
 
 const ID_SHA1 = "1.3.14.3.2.26";
+const ID_FRIENDLY_NAME = "1.2.840.113549.1.9.20";
 const ID_LOCAL_KEY_ID = "1.2.840.113549.1.9.21";
 const ID_PBES2 = "1.2.840.113549.1.5.13";
 const ID_PBKDF2 = "1.2.840.113549.1.5.12";
@@ -102,14 +103,31 @@ async function createMac(content: ArrayBuffer, password: string): Promise<MacDat
     return macData;
 }
 
+function attribute(id: string, value: ArrayBuffer): PKCS12Attribute {
+    // the constructor of @peculiar/asn1-pfx 3.3.0 ignores its parameters
+    const result = new PKCS12Attribute();
+    result.attrId = id;
+    result.attrValues = [value];
+    return result;
+}
+
+/** What ties the key and its certificate together, and the name that they are shown with, in the order that DER requires */
+async function createAttributes(certificate: Bytes, friendlyName?: string | null): Promise<PKCS12Attribute[]> {
+    const attributes = [attribute(ID_LOCAL_KEY_ID, octets(new Uint8Array(await crypto.subtle.digest("SHA-1", certificate))))];
+
+    if (friendlyName) {
+        attributes.push(attribute(ID_FRIENDLY_NAME, new asn1js.BmpString({value: friendlyName}).toBER()));
+    }
+
+    const encoded = (item: PKCS12Attribute) =>
+        Array.from(new Uint8Array(AsnConvert.serialize(item)), (byte) => String.fromCharCode(byte)).join("");
+    return attributes.sort((a, b) => encoded(a) < encoded(b) ? -1 : 1);
+}
+
 /** The certificate of the private key has to be the first one. All inputs are DER-encoded. */
 export async function encodePKCS12(privateKey: Bytes, certificates: Bytes[], password: string,
-                                   algorithm: PKCS12Algorithm): Promise<Bytes> {
-    const localKeyId = new PKCS12Attribute();
-    // the constructor of @peculiar/asn1-pfx 3.2.0 ignores its parameters
-    localKeyId.attrId = ID_LOCAL_KEY_ID;
-    localKeyId.attrValues = [octets(new Uint8Array(await crypto.subtle.digest("SHA-1", certificates[0])))];
-    const bagAttributes = [localKeyId];
+                                   algorithm: PKCS12Algorithm, friendlyName?: string | null): Promise<Bytes> {
+    const bagAttributes = await createAttributes(certificates[0], friendlyName);
 
     const certificateBags = certificates.map((certificate, i) => new SafeBag({
         bagId: id_certBag,

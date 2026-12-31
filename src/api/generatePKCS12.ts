@@ -16,6 +16,8 @@ export interface IGeneratePKCS12Params {
     pkcs12Password: string
     pkcs12Algorithm?: PKCS12Algorithm | null
     allowWeakPassword?: boolean
+    /** the name that the certificate is shown with after it's imported, in the systems that support it */
+    friendlyName?: string | null
 }
 
 export async function generatePKCS12({
@@ -25,6 +27,7 @@ export async function generatePKCS12({
                                          pkcs12Password,
                                          pkcs12Algorithm,
                                          allowWeakPassword,
+                                         friendlyName,
                                      }: IGeneratePKCS12Params): Promise<Base64EncodedDER> {
     // 3DES encryption for PKCS#12 was intentionally chosen in favor of other (more secure) algorithms
     // as of 2026 there is still a plenty of modern OSes that don't support strong encryption for PKCS#12
@@ -60,5 +63,5 @@ export async function generatePKCS12({
     await checkKeyMatchesCertificate(privateKey, algorithm, chain[0].certificate);
 
     return bufferToBase64(await encodePKCS12(includeCurve(privateKey), chain.map(({der}) => der), pkcs12Password,
-        usePkcs12Alg));
+        usePkcs12Alg, friendlyName));
 }

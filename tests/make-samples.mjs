@@ -14,3 +14,6 @@ for (const name of ["ecdsa-p256", "ecdsa-p384", "rsa-2048"]) {
     const enrolled = await enroll(lib, KEY_ALGORITHMS[name], {cn: `tinypki-csr sample ${name}`});
     writeFileSync(join(directory, `${name}.p12`), await makePKCS12(lib, enrolled));
 }
+
+const named = await enroll(lib, KEY_ALGORITHMS["ecdsa-p256"], {cn: "tinypki-csr sample friendly-name"});
+writeFileSync(join(directory, "friendly-name.p12"), await makePKCS12(lib, named, {friendlyName: "tinypki-csr sample Zażółć"}));
