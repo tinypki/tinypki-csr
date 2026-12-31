@@ -1,6 +1,6 @@
 import {bufferToBase64} from "../internal/bufferToBase64.js";
 import {checkKeyMatchesCertificate, parseCertificateChain} from "../internal/certificates.js";
-import {encodePKCS12, type PKCS12Algorithm} from "../internal/pkcs12.js";
+import {encodePKCS12, PKCS12_ALGORITHMS, type PKCS12Algorithm} from "../internal/pkcs12.js";
 import {includeCurve} from "../internal/privateKey.js";
 import type {KeyPairAlgorithm} from "./algorithms.js";
 import {base64ToBuffer} from "./base64ToBuffer.js";
@@ -35,6 +35,10 @@ export async function generatePKCS12({
     if (pkcs12Algorithm) {
         // use stronger PKCS#12 algorithm if explicitly requested by the user
         usePkcs12Alg = pkcs12Algorithm;
+    }
+
+    if (!PKCS12_ALGORITHMS.includes(usePkcs12Alg)) {
+        throw TypeError("Parameter pkcs12Algorithm must be one of: " + PKCS12_ALGORITHMS.join(", ") + ".");
     }
 
     const requiredLength = (usePkcs12Alg === "3des" ? 12 : 8);

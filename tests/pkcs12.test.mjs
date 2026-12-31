@@ -188,6 +188,14 @@ test("PKCS#12: refuses anything but certificates", async () => {
     }
 });
 
+test("PKCS#12: refuses unknown algorithms", async () => {
+    const enrolled = await enroll(lib, KEY_ALGORITHMS["ecdsa-p256"]);
+
+    for (const pkcs12Algorithm of ["AES256", "des", "toString"]) {
+        await assert.rejects(makePKCS12(lib, enrolled, {pkcs12Algorithm}), /must be one of: 3des, aes128, aes192, aes256/);
+    }
+});
+
 test("PKCS#12: refuses weak and missing passwords", async () => {
     const enrolled = await enroll(lib, KEY_ALGORITHMS["ecdsa-p256"]);
 
