@@ -44,6 +44,17 @@ test("CSR: uri: and url: are the same", async () => {
         "URI:https://x.example/a:b, URI:https://y.example/");
 });
 
+test("CSR: refuses alternative names with characters that they can't have", async () => {
+    // š would become a
+    for (const san of ["dns:zażółć.example", "dns:bšnk.example", "email:ż@a.example", "uri:https://a.example/ż"]) {
+        await assert.rejects(namesInCSR([san]), /can only have ASCII characters/);
+    }
+
+    assert.equal(await namesInCSR(["dns:xn--zakka-m0a.example"]), "DNS:xn--zakka-m0a.example");
+    // these are in UTF-8
+    assert.match(await namesInCSR(["upn:ż@a.example"]), /UPN:ż@a\.example/);
+});
+
 for (const san of ["a.example", "other:a.example"]) {
     test(`CSR: refuses the alternative name ${san}`, () =>
         assert.rejects(enroll(lib, KEY_ALGORITHMS["ecdsa-p256"], {sans: [san]}), /Invalid subject alternative name/));
