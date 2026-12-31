@@ -1,8 +1,10 @@
 import * as x509 from "@peculiar/x509";
 
+import type {SigningAlgorithm} from "./algorithms.js";
+
 export interface IGenerateSelfSignedCertParams {
     keys: CryptoKeyPair
-    algorithm: RsaHashedKeyGenParams | RsaPssParams | EcKeyGenParams | EcdsaParams
+    algorithm: SigningAlgorithm
 }
 
 export async function generateSelfSignedCert({algorithm, keys}: IGenerateSelfSignedCertParams): Promise<string> {

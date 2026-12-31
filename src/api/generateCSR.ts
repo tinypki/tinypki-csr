@@ -1,11 +1,11 @@
 import * as x509 from "@peculiar/x509";
 
 import {parseSubjectAltName} from "../internal/subjectAltNames.js";
+import type {SigningAlgorithm} from "./algorithms.js";
 
 export interface IGenerateCSRParams {
     keys: CryptoKeyPair
-    algorithm: RsaHashedKeyGenParams | RsaPssParams | EcKeyGenParams | EcdsaParams
-        | { name: "Ed25519" | "ML-DSA-44" | "ML-DSA-65" | "ML-DSA-87" }
+    algorithm: SigningAlgorithm
     /** e.g. [{CN: "example.com"}, {O: "Example"}] */
     subjectName: Record<string, string | string[]>[]
     subjectAltNames: string[]
