@@ -8,6 +8,18 @@ const TYPES: Record<string, string> = {
 /** Written as IA5String, which only has ASCII. @peculiar/x509 would cut other characters down to one byte: another name. */
 const ASCII_ONLY = ["dns", "email", "url"];
 
+const DNS_LABEL = "[A-Za-z0-9_]([A-Za-z0-9_-]*[A-Za-z0-9_])?";
+
+/** What @peculiar/x509 doesn't check, but writes into the CSR as it is. It refuses other wrong addresses and GUIDs itself. */
+const PATTERNS: Record<string, RegExp> = {
+    dns: new RegExp(`^(\\*\\.)?${DNS_LABEL}(\\.${DNS_LABEL})*$`),
+    email: /^[^\s@]+@[^\s@]+$/,
+    // without the length of a network, e.g. 10.0.0.0/8
+    ip: /^[0-9A-Fa-f.:]+$/,
+    url: /^[A-Za-z][A-Za-z0-9+.-]*:\S+$/,
+    id: /^[0-2](\.(0|[1-9][0-9]*))+$/,
+};
+
 /** "dns:example.com" -> {type: "dns", value: "example.com"} */
 export function parseSubjectAltName(san: string): JsonGeneralName {
     const ndx = san.indexOf(":");
@@ -24,6 +36,10 @@ export function parseSubjectAltName(san: string): JsonGeneralName {
     if (ASCII_ONLY.includes(type) && /[^\x00-\x7f]/.test(value)) {
         throw new TypeError("Invalid subject alternative name: " + san + ". It can only have ASCII characters; " +
             "international domain names have to be in the form that starts with xn--.");
+    }
+
+    if (!(PATTERNS[type] ?? /\S/).test(value)) {
+        throw new TypeError("Invalid subject alternative name: " + san + ". The part after " + prefix + ": is wrong.");
     }
 
     return {type, value} as JsonGeneralName;
