@@ -55,6 +55,30 @@ test("CSR: refuses alternative names with characters that they can't have", asyn
     assert.match(await namesInCSR(["upn:ż@a.example"]), /UPN:ż@a\.example/);
 });
 
+test("CSR: refuses malformed alternative names", async () => {
+    for (const san of [
+        "dns:", "dns: a.example", "dns:a.example ", "dns:a..example", "dns:-a.example", "dns:a.*.example", "dns:a.example,dns:b.example",
+        "email:", "email:a", "email:a@b@c", "email:a b@c.example", "ip:", "ip:10.0.0.0/8", "ip:2001:db8::/32", "uri:", "uri:a.example",
+        "uri:https://a b", "id:", "id:abc", "id:1", "id:1..2", "upn:", "upn: ", "dn:",
+    ]) {
+        await assert.rejects(namesInCSR([san]), /Invalid subject alternative name: .* is wrong/, san);
+    }
+
+    // refused by @peculiar/x509
+    for (const san of ["ip:999.1.1.1", "ip:abc", "ip:1.2.3", "guid:x"]) {
+        await assert.rejects(namesInCSR([san]), Error, san);
+    }
+});
+
+test("CSR: accepts all kinds of alternative names", async () => {
+    assert.equal(await namesInCSR([
+        "dns:localhost", "dns:*.a.example", "dns:_x.a-b.example", "email:a.b+c@d.example", "ip:::1", "uri:urn:uuid:1", "id:1.2.3.4",
+        "dn:CN=a,O=b", "upn:a@b.example",
+    ]), "DNS:localhost, DNS:*.a.example, DNS:_x.a-b.example, email:a.b+c@d.example, IP Address:0:0:0:0:0:0:0:1, URI:urn:uuid:1, "
+        + "Registered ID:1.2.3.4, DirName:/CN=a/O=b, othername: UPN:a@b.example");
+    assert.match(await namesInCSR(["guid:8ee13e53-2c1c-42bb-8df7-39927c0bdbb6"]), /othername/);
+});
+
 for (const san of ["a.example", "other:a.example"]) {
     test(`CSR: refuses the alternative name ${san}`, () =>
         assert.rejects(enroll(lib, KEY_ALGORITHMS["ecdsa-p256"], {sans: [san]}), /Invalid subject alternative name/));
