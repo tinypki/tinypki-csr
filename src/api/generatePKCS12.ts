@@ -1,6 +1,7 @@
 import {bufferToBase64} from "../internal/bufferToBase64";
 import {checkKeyMatchesCertificate, parseCertificateChain} from "../internal/certificates";
 import {encodePKCS12, type PKCS12Algorithm} from "../internal/pkcs12";
+import {includeCurve} from "../internal/privateKey";
 import {base64ToBuffer} from "./base64ToBuffer";
 
 type PEMString = string;
@@ -53,5 +54,6 @@ export async function generatePKCS12({
     const chain = parseCertificateChain(certChainPEM);
     await checkKeyMatchesCertificate(privateKey, algorithm, chain[0].certificate);
 
-    return bufferToBase64(await encodePKCS12(privateKey, chain.map(({der}) => der), pkcs12Password, usePkcs12Alg));
+    return bufferToBase64(await encodePKCS12(includeCurve(privateKey), chain.map(({der}) => der), pkcs12Password,
+        usePkcs12Alg));
 }
