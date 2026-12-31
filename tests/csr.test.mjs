@@ -43,6 +43,27 @@ test("CSR: a value of the subject can be a string or an array", async () => {
     }
 });
 
+test("CSR: values of the subject are written as they are", async () => {
+    const algorithm = KEY_ALGORITHMS["ecdsa-p256"];
+    const keys = await crypto.subtle.generateKey(algorithm, true, ["sign", "verify"]);
+    const subject = async (name) => openssl("req", "-noout", "-subject", "-nameopt", "utf8,sep_multiline,show_type", "-in",
+        toFile(await lib.generateCSR({keys, algorithm, subjectName: [name], subjectAltNames: []}))).split("\n")[1].trim();
+
+    for (const value of ['Jan "Janek" Kowalski', '"a"', "a\\b", "a\\0ab", "#1 server", "#abcd", "a+b=c, O=d;<e>", "Zażółć 密码", " a "]) {
+        const type = /^[a-z ]*$/.test(value) ? "PRINTABLESTRING" : "UTF8STRING";
+        // sep_multiline cuts nothing off, but the line is trimmed above
+        assert.equal(await subject({CN: value}), `CN=${type}:${value}`.trim());
+    }
+
+    assert.equal(await subject({C: "PL"}), "C=PRINTABLESTRING:PL");
+    assert.equal(await subject({E: "a@b.example"}), "emailAddress=IA5STRING:a@b.example");
+    assert.equal(await subject({DC: "example"}), "DC=IA5STRING:example");
+
+    for (const type of ["E", "e", "DC", "1.2.840.113549.1.9.1"]) {
+        await assert.rejects(subject({[type]: "ż"}), /can only have ASCII characters/);
+    }
+});
+
 /** The alternative names in a CSR, as OpenSSL writes them */
 async function namesInCSR(sans) {
     const {csr} = await enroll(lib, KEY_ALGORITHMS["ecdsa-p256"], {sans});
