@@ -15,7 +15,8 @@ import * as asn1js from "asn1js";
 
 import {type Bytes, derivePKCS12Key, encryptTripleDES, KDF_IV, KDF_KEY, KDF_MAC} from "./legacyCrypto.js";
 
-export type PKCS12Algorithm = "3des" | "aes128" | "aes192" | "aes256";
+export const PKCS12_ALGORITHMS = ["3des", "aes128", "aes192", "aes256"] as const;
+export type PKCS12Algorithm = typeof PKCS12_ALGORITHMS[number];
 
 /**
  * Applied twice, for the key and for the integrity check. Windows (.NET) refuses files with more than 600,000 in total:
