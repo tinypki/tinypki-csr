@@ -33,6 +33,16 @@ for (const name of ["ml-dsa-65", "ecdsa-p256"]) {
     });
 }
 
+test("CSR: a value of the subject can be a string or an array", async () => {
+    const algorithm = KEY_ALGORITHMS["ecdsa-p256"];
+    const keys = await crypto.subtle.generateKey(algorithm, true, ["sign", "verify"]);
+
+    for (const subjectName of [[{CN: "a.example"}, {O: "b"}], [{CN: ["a.example"]}, {O: ["b"]}]]) {
+        const csr = await lib.generateCSR({keys, algorithm, subjectName, subjectAltNames: []});
+        assert.equal(openssl("req", "-in", toFile(csr), "-noout", "-subject", "-nameopt", "RFC2253").trim(), "subject=O=b,CN=a.example");
+    }
+});
+
 /** The alternative names in a CSR, as OpenSSL writes them */
 async function namesInCSR(sans) {
     const {csr} = await enroll(lib, KEY_ALGORITHMS["ecdsa-p256"], {sans});

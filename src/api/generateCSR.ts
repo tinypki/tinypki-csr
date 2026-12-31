@@ -6,11 +6,16 @@ export interface IGenerateCSRParams {
     keys: CryptoKeyPair
     algorithm: RsaHashedKeyGenParams | RsaPssParams | EcKeyGenParams | EcdsaParams
         | { name: "Ed25519" | "ML-DSA-44" | "ML-DSA-65" | "ML-DSA-87" }
-    subjectName: Record<string, string[]>[]
+    /** e.g. [{CN: "example.com"}, {O: "Example"}] */
+    subjectName: Record<string, string | string[]>[]
     subjectAltNames: string[]
 }
 
 type PEMString = string;
+
+/** @peculiar/x509 would take a string for a list of its letters. */
+const toArrays = (names: Record<string, string | string[]>): Record<string, string[]> =>
+    Object.fromEntries(Object.entries(names).map(([type, value]) => [type, typeof value === "string" ? [value] : value]));
 
 export async function generateCSR({
                                       keys,
@@ -21,7 +26,7 @@ export async function generateCSR({
     const sansExtValues = subjectAltNames.map(parseSubjectAltName);
 
     const csr = await x509.Pkcs10CertificateRequestGenerator.create({
-        name: subjectName,
+        name: subjectName.map(toArrays),
         keys,
         signingAlgorithm: algorithm,
         extensions: [
