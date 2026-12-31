@@ -14,8 +14,8 @@ See the **[library demo](https://tinypki.github.io/tinypki-csr/)** for further r
 
 This library is distributed in two formats.
 
-### ESM library
-Suitable for SPA frameworks (like React.js), available on NPM Registry as [@tinypki/tinypki-csr](https://www.npmjs.com/package/@tinypki/tinypki-csr).
+### Library for bundlers and Node.js
+Both for `import` and `require()`. Suitable for SPA frameworks (like React.js), available on NPM Registry as [@tinypki/tinypki-csr](https://www.npmjs.com/package/@tinypki/tinypki-csr).
 
 ```bash
 npm install --save @tinypki/tinypki-csr

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
 import {createDecipheriv, createPrivateKey, pbkdf2Sync, X509Certificate} from "node:crypto";
 import {readFileSync} from "node:fs";
+import {createRequire} from "node:module";
 import test from "node:test";
 import vm from "node:vm";
 
@@ -233,6 +234,13 @@ test("PKCS#12: refuses weak and missing passwords", async () => {
     }
 
     await assert.rejects(makePKCS12(lib, enrolled, {pkcs12Password: null, allowWeakPassword: true}), /must be a string/);
+});
+
+test("require() gives the same library", async () => {
+    const required = createRequire(import.meta.url)("@tinypki/tinypki-csr");
+    assert.deepEqual(Object.keys(required).sort(), Object.keys(lib).sort());
+    const enrolled = await enroll(required, KEY_ALGORITHMS["ecdsa-p256"]);
+    assertContains(await makePKCS12(required, enrolled), enrolled);
 });
 
 test("the single-file bundle works on its own, without Node.js", async () => {

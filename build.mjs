@@ -1,3 +1,5 @@
+import {mkdir, writeFile} from "node:fs/promises";
+
 import {build} from "esbuild";
 
 const common = {
@@ -16,4 +18,10 @@ await Promise.all([
     build({...common, outfile: "dist/tinypki-csr.js", format: "iife", globalName: "TinyPKICSR", minify: true}),
     // ESM library, the type declarations come from tsc
     build({...common, outfile: "dist/index.js", format: "esm"}),
+    // the same for require()
+    build({...common, outfile: "dist/cjs/index.js", format: "cjs"}),
 ]);
+
+// this package is "module", which would also apply to the files for require()
+await mkdir("dist/cjs", {recursive: true});
+await writeFile("dist/cjs/package.json", JSON.stringify({type: "commonjs"}) + "\n");
