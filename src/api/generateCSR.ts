@@ -1,6 +1,7 @@
 import * as x509 from "@peculiar/x509";
 
 import {parseSubjectAltName} from "../internal/subjectAltNames.js";
+import {parseSubjectName} from "../internal/subjectName.js";
 import type {SigningAlgorithm} from "./algorithms.js";
 
 export interface IGenerateCSRParams {
@@ -13,10 +14,6 @@ export interface IGenerateCSRParams {
 
 type PEMString = string;
 
-/** @peculiar/x509 would take a string for a list of its letters. */
-const toArrays = (names: Record<string, string | string[]>): Record<string, string[]> =>
-    Object.fromEntries(Object.entries(names).map(([type, value]) => [type, typeof value === "string" ? [value] : value]));
-
 export async function generateCSR({
                                       keys,
                                       algorithm,
@@ -26,7 +23,7 @@ export async function generateCSR({
     const sansExtValues = subjectAltNames.map(parseSubjectAltName);
 
     const csr = await x509.Pkcs10CertificateRequestGenerator.create({
-        name: subjectName.map(toArrays),
+        name: parseSubjectName(subjectName),
         keys,
         signingAlgorithm: algorithm,
         extensions: [
