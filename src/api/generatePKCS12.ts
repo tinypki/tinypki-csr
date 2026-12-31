@@ -1,8 +1,8 @@
-import {bufferToBase64} from "../internal/bufferToBase64";
-import {checkKeyMatchesCertificate, parseCertificateChain} from "../internal/certificates";
-import {encodePKCS12, type PKCS12Algorithm} from "../internal/pkcs12";
-import {includeCurve} from "../internal/privateKey";
-import {base64ToBuffer} from "./base64ToBuffer";
+import {bufferToBase64} from "../internal/bufferToBase64.js";
+import {checkKeyMatchesCertificate, parseCertificateChain} from "../internal/certificates.js";
+import {encodePKCS12, type PKCS12Algorithm} from "../internal/pkcs12.js";
+import {includeCurve} from "../internal/privateKey.js";
+import {base64ToBuffer} from "./base64ToBuffer.js";
 
 type PEMString = string;
 type Base64EncodedDER = string;

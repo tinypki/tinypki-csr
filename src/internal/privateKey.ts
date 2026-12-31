@@ -1,6 +1,6 @@
 import * as asn1js from "asn1js";
 
-import type {Bytes} from "./legacyCrypto";
+import type {Bytes} from "./legacyCrypto.js";
 
 const ID_EC_PUBLIC_KEY = "1.2.840.10045.2.1";
 
