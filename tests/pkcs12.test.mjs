@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
-import {createPrivateKey, X509Certificate} from "node:crypto";
+import {createDecipheriv, createPrivateKey, pbkdf2Sync, X509Certificate} from "node:crypto";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
@@ -65,6 +65,47 @@ test("PKCS#12: passwords of various lengths and scripts", async () => {
     }
 });
 
+/** The PKCS#8 key exactly as it is in a file made with aes256. OpenSSL's commands would encode it anew. */
+function decryptKey(file) {
+    const at = (block, ...path) => path.reduce((b, i) => b.valueBlock.value[i], block);
+    const parse = (der) => asn1js.fromBER(new Uint8Array(der)).result;
+    const bytes = (block) => Buffer.from(block.getValue());
+
+    const safes = parse(bytes(at(parse(file), 1, 1, 0)));
+    const bag = at(parse(bytes(at(safes, 1, 1, 0))), 0);
+    const [algorithm, encrypted] = at(bag, 1, 0).valueBlock.value;
+    const key = pbkdf2Sync(PASSWORD, bytes(at(algorithm, 1, 0, 1, 0)), 50_000, 32, "sha1");
+    const cipher = createDecipheriv("aes-256-cbc", key, bytes(at(algorithm, 1, 1, 1)));
+    return Buffer.concat([cipher.update(bytes(encrypted)), cipher.final()]);
+}
+
+// GNOME's importer (gcr) takes a key without them for a wrong password
+for (const [name, namedCurve, oid] of [["ecdsa-p256", "P-256", "1.2.840.10045.3.1.7"], ["ecdsa-p384", "P-384", "1.3.132.0.34"]]) {
+    test(`PKCS#12: ${namedCurve} keys have the parameters of the curve`, async () => {
+        const enrolled = await enroll(lib, KEY_ALGORITHMS[name]);
+        const pkcs8 = decryptKey(await makePKCS12(lib, enrolled, {pkcs12Algorithm: "aes256"}));
+        const ecPrivateKey = asn1js.fromBER(asn1js.fromBER(new Uint8Array(pkcs8)).result.valueBlock.value[2].getValue()).result;
+        const [version, , parameters, publicKey] = ecPrivateKey.valueBlock.value;
+
+        assert.equal(version.valueBlock.valueDec, 1);
+        assert.equal(parameters.idBlock.tagNumber, 0);
+        assert.equal(parameters.valueBlock.value[0].getValue(), oid);
+        assert.equal(publicKey.idBlock.tagNumber, 1);
+
+        // a key that already has them stays the same
+        const again = {...enrolled, privKeyDERB64: pkcs8.toString("base64")};
+        assert.deepEqual(decryptKey(await makePKCS12(lib, again, {pkcs12Algorithm: "aes256"})), pkcs8);
+    });
+}
+
+test("PKCS#12: other keys are left as they are", async () => {
+    for (const name of ["rsa-2048", "ed25519", "ml-dsa-65"]) {
+        const enrolled = await enroll(lib, KEY_ALGORITHMS[name]);
+        const pkcs8 = decryptKey(await makePKCS12(lib, enrolled, {pkcs12Algorithm: "aes256"}));
+        assert.equal(pkcs8.toString("base64"), enrolled.privKeyDERB64);
+    }
+});
+
 test("PKCS#12: a wrong password doesn't open the file", async () => {
     const file = await makePKCS12(lib, await enroll(lib, KEY_ALGORITHMS["ecdsa-p256"]));
     assert.throws(() => readPKCS12(file, "wrong"), /invalid password|mac verify/i);
@@ -84,7 +125,13 @@ function structure(der) {
             // the layers of PKCS#12 are wrapped in octet strings
             const content = new Uint8Array(block.getValue());
             const nested = content.length > 32 && content[0] === 0x30 ? asn1js.fromBER(content) : null;
-            return nested && nested.offset === content.length ? [tag, describe(nested.result)] : `${tag} ${content.length} B`;
+
+            if (nested && nested.offset === content.length) {
+                return [tag, describe(nested.result)];
+            }
+
+            // only the encrypted key is this long; since 3.2.0 it has the parameters of the curve, which 2.0.0 left out
+            return content.length > 32 ? `${tag} encrypted key` : `${tag} ${content.length} B`;
         }
 
         return Array.isArray(block.valueBlock.value) ? [tag, ...block.valueBlock.value.map(describe)] : tag;
