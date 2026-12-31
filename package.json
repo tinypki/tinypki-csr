@@ -15,8 +15,8 @@
   "homepage": "https://github.com/tinypki/tinypki-csr",
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "types": "./dist/types/index.d.ts"
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
     }
   },
   "files": [

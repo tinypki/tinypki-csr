@@ -1,8 +1,8 @@
 import {AsnConvert} from "@peculiar/asn1-schema";
 import {Certificate, SubjectPublicKeyInfo} from "@peculiar/asn1-x509";
 
-import {base64ToBuffer} from "../api/base64ToBuffer";
-import type {Bytes} from "./legacyCrypto";
+import {base64ToBuffer} from "../api/base64ToBuffer.js";
+import type {Bytes} from "./legacyCrypto.js";
 
 /** Reads all certificates, and makes sure that they really are certificates. */
 export function parseCertificateChain(pemChain: string): { der: Bytes; certificate: Certificate }[] {

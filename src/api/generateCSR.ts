@@ -1,6 +1,6 @@
 import * as x509 from "@peculiar/x509";
 
-import {parseSubjectAltName} from "../internal/subjectAltNames";
+import {parseSubjectAltName} from "../internal/subjectAltNames.js";
 
 export interface IGenerateCSRParams {
     keys: CryptoKeyPair

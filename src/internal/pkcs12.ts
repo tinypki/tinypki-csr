@@ -13,7 +13,7 @@ import {AsnConvert, OctetString} from "@peculiar/asn1-schema";
 import {AlgorithmIdentifier} from "@peculiar/asn1-x509";
 import * as asn1js from "asn1js";
 
-import {type Bytes, derivePKCS12Key, encryptTripleDES, KDF_IV, KDF_KEY, KDF_MAC} from "./legacyCrypto";
+import {type Bytes, derivePKCS12Key, encryptTripleDES, KDF_IV, KDF_KEY, KDF_MAC} from "./legacyCrypto.js";
 
 export type PKCS12Algorithm = "3des" | "aes128" | "aes192" | "aes256";
 

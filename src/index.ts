@@ -10,16 +10,16 @@
 // required by @peculiar/x509, has to be the first import
 import "reflect-metadata";
 
-import type {IGenerateCSRParams} from "./api/generateCSR";
-import type {IGeneratePKCS12Params} from "./api/generatePKCS12";
-import type {IGenerateSelfSignedCertParams} from "./api/generateSelfSignedCert";
+import type {IGenerateCSRParams} from "./api/generateCSR.js";
+import type {IGeneratePKCS12Params} from "./api/generatePKCS12.js";
+import type {IGenerateSelfSignedCertParams} from "./api/generateSelfSignedCert.js";
 
-import {exportKeyDERB64} from "./api/exportKeyDERB64";
-import {generateCSR} from "./api/generateCSR";
-import {generatePKCS12} from "./api/generatePKCS12";
-import {savePKCS12BufferAsFile} from "./api/savePKCS12BufferAsFile";
-import {base64ToBuffer} from "./api/base64ToBuffer";
-import {generateSelfSignedCert} from "./api/generateSelfSignedCert";
+import {exportKeyDERB64} from "./api/exportKeyDERB64.js";
+import {generateCSR} from "./api/generateCSR.js";
+import {generatePKCS12} from "./api/generatePKCS12.js";
+import {savePKCS12BufferAsFile} from "./api/savePKCS12BufferAsFile.js";
+import {base64ToBuffer} from "./api/base64ToBuffer.js";
+import {generateSelfSignedCert} from "./api/generateSelfSignedCert.js";
 
 export type {
     IGenerateCSRParams,
