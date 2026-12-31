@@ -16,7 +16,8 @@ async function demoGenerateCSR(alg) {
 
     const sansArr = csrSANs
         .split(',')
-        .filter((san) => san.trim());
+        .map((san) => san.trim())
+        .filter((san) => san);
 
     // keys are explicitly generated using native browser's API to ensure cryptographic soundness
     const keys = await crypto.subtle.generateKey(alg, true, ["sign", "verify"]);
@@ -43,9 +44,9 @@ async function btnGenerateCSR() {
         const algStr = document.getElementById("csrAlgorithm").value;
         const [algFamily, algParam, algHash] = algStr.split("/");
 
-        if (algFamily === "Ed25519") {
+        if (algFamily === "Ed25519" || algFamily.startsWith("ML-DSA-")) {
             await demoGenerateCSR({
-                name: "Ed25519",
+                name: algFamily,
             });
         } else if (algFamily === "ECDSA") {
             await demoGenerateCSR({
