@@ -30,9 +30,10 @@ export async function generateCSR({
         keys,
         signingAlgorithm: algorithm,
         extensions: [
-            // ML-DSA keys can only sign, and RFC 9881 forbids anything else
-            new x509.KeyUsagesExtension(algorithm.name.startsWith("ML-DSA-") ? x509.KeyUsageFlags.digitalSignature
-                : x509.KeyUsageFlags.digitalSignature | x509.KeyUsageFlags.keyEncipherment),
+            // other keys can only sign, and RFC 8813 (ECDSA), 8410 (Ed25519) and 9881 (ML-DSA) forbid keyEncipherment
+            new x509.KeyUsagesExtension(keys.publicKey.algorithm.name.startsWith("RSA")
+                ? x509.KeyUsageFlags.digitalSignature | x509.KeyUsageFlags.keyEncipherment
+                : x509.KeyUsageFlags.digitalSignature),
             // the extension isn't allowed to be empty
             ...(sansExtValues.length ? [new x509.SubjectAlternativeNameExtension(sansExtValues)] : [])
         ],
