@@ -187,158 +187,158 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@peculiar/asn1-asym-key@npm:^3.2.0":
-  version: 3.2.0
-  resolution: "@peculiar/asn1-asym-key@npm:3.2.0"
+"@peculiar/asn1-asym-key@npm:^3.3.0":
+  version: 3.3.0
+  resolution: "@peculiar/asn1-asym-key@npm:3.3.0"
   dependencies:
-    "@peculiar/asn1-pkcs8": "npm:^3.2.0"
-    "@peculiar/asn1-x509": "npm:^3.2.0"
+    "@peculiar/asn1-pkcs8": "npm:^3.3.0"
+    "@peculiar/asn1-x509": "npm:^3.3.0"
   peerDependencies:
-    "@peculiar/asn1-schema": ^3.2.0
-  checksum: 10c0/7b1c331c2a45050bdeccaa665fc6b48caa6738903a5f0d082e5f3c5ca669291142f47e707ca9ba26bc57388b31c44088e5c46bb0d1747562f384065640c8ed99
+    "@peculiar/asn1-schema": ^3.3.0
+  checksum: 10c0/d6fa65755d8173a133ff289743c16753664f1c106932a319394c46c4432aad7f81b9016260eb1d5b0bffa472cc1b7d1679c8cb3b33c60d66fdebad951483ccc0
   languageName: node
   linkType: hard
 
-"@peculiar/asn1-cms@npm:3.2.0, @peculiar/asn1-cms@npm:^3.0.0, @peculiar/asn1-cms@npm:^3.2.0":
-  version: 3.2.0
-  resolution: "@peculiar/asn1-cms@npm:3.2.0"
+"@peculiar/asn1-cms@npm:3.3.0, @peculiar/asn1-cms@npm:^3.0.0, @peculiar/asn1-cms@npm:^3.3.0":
+  version: 3.3.0
+  resolution: "@peculiar/asn1-cms@npm:3.3.0"
   dependencies:
-    "@peculiar/asn1-x509": "npm:^3.2.0"
-    "@peculiar/asn1-x509-attr": "npm:^3.2.0"
+    "@peculiar/asn1-x509": "npm:^3.3.0"
+    "@peculiar/asn1-x509-attr": "npm:^3.3.0"
   peerDependencies:
-    "@peculiar/asn1-schema": ^3.2.0
-  checksum: 10c0/057c008c6593e18288bf1560ce06a5d386d792dd05c9b80d6104cc32354766161315f0d2493f40a875cb83207c80bd8748f42f76c6070bbef193a4c6da43c12d
+    "@peculiar/asn1-schema": ^3.3.0
+  checksum: 10c0/69a9139e850d09803a2c21f2f5a561600858a549b5bcbb2235642159a1a795463d5f35f5ed4db36d821c565dfe3d540208a527fd83c097a52b8563a88c6c0882
   languageName: node
   linkType: hard
 
 "@peculiar/asn1-csr@npm:^3.0.0":
-  version: 3.2.0
-  resolution: "@peculiar/asn1-csr@npm:3.2.0"
+  version: 3.3.0
+  resolution: "@peculiar/asn1-csr@npm:3.3.0"
   dependencies:
-    "@peculiar/asn1-x509": "npm:^3.2.0"
+    "@peculiar/asn1-x509": "npm:^3.3.0"
   peerDependencies:
-    "@peculiar/asn1-schema": ^3.2.0
-  checksum: 10c0/c0ee1a24bcea0274d1e29a68701eb994c476a59f79a0f781d781ffd063b17f40ba2d22390a4b1078f0afaefe962ccc895aaa00a968446e80815120e214bcc120
+    "@peculiar/asn1-schema": ^3.3.0
+  checksum: 10c0/0bd99e55b7b964b71f0a191e33889838d0fe241ca6779f4bd7238c1a74f79104464bfecfaa1195fe5496987ba319c35a51899385fad9836277067dbd42b7e6fa
   languageName: node
   linkType: hard
 
 "@peculiar/asn1-ecc@npm:^3.0.0":
-  version: 3.2.0
-  resolution: "@peculiar/asn1-ecc@npm:3.2.0"
+  version: 3.3.0
+  resolution: "@peculiar/asn1-ecc@npm:3.3.0"
   dependencies:
-    "@peculiar/asn1-x509": "npm:^3.2.0"
+    "@peculiar/asn1-x509": "npm:^3.3.0"
   peerDependencies:
-    "@peculiar/asn1-schema": ^3.2.0
-  checksum: 10c0/9a80adc39fc361a80cd0728b88e767b6c4f7b78eaebc68c2ecfdcbf0395b5568466ef26f2e43ff75e72814e3aa7514fd187afd70e27c450862d8b006cf7206b2
+    "@peculiar/asn1-schema": ^3.3.0
+  checksum: 10c0/2be2215b4d4cfe91e92cb6e868abe1d683d68b708df01cc2e76e34c996bd95b88722954ff2ee8f7194f9005b9e025de81af40a167a40d57a3cf2f8884fe55cc1
   languageName: node
   linkType: hard
 
-"@peculiar/asn1-pfx@npm:3.2.0, @peculiar/asn1-pfx@npm:^3.2.0":
-  version: 3.2.0
-  resolution: "@peculiar/asn1-pfx@npm:3.2.0"
+"@peculiar/asn1-pfx@npm:3.3.0, @peculiar/asn1-pfx@npm:^3.3.0":
+  version: 3.3.0
+  resolution: "@peculiar/asn1-pfx@npm:3.3.0"
   dependencies:
-    "@peculiar/asn1-cms": "npm:^3.2.0"
-    "@peculiar/asn1-pkcs8": "npm:^3.2.0"
-    "@peculiar/asn1-rsa": "npm:^3.2.0"
+    "@peculiar/asn1-cms": "npm:^3.3.0"
+    "@peculiar/asn1-pkcs8": "npm:^3.3.0"
+    "@peculiar/asn1-rsa": "npm:^3.3.0"
   peerDependencies:
-    "@peculiar/asn1-schema": ^3.2.0
-  checksum: 10c0/16ea5317aee84b2f54bfbbdeeb7b3ae06c9d7099bb2026414a3b6bf576f8b369221d819637d40479ae36ad062308c728f001b3dcbf494f0d5cf792887dddacaa
+    "@peculiar/asn1-schema": ^3.3.0
+  checksum: 10c0/42e925e771a95103767176145e9c1961ba7b158f094e26b99e01ada91dec0dd0e24340794ecb64bcc9439d13901d29812948bd0e1ab46ab21617553b4d0a3eca
   languageName: node
   linkType: hard
 
-"@peculiar/asn1-pkcs8@npm:3.2.0, @peculiar/asn1-pkcs8@npm:^3.2.0":
-  version: 3.2.0
-  resolution: "@peculiar/asn1-pkcs8@npm:3.2.0"
+"@peculiar/asn1-pkcs8@npm:3.3.0, @peculiar/asn1-pkcs8@npm:^3.3.0":
+  version: 3.3.0
+  resolution: "@peculiar/asn1-pkcs8@npm:3.3.0"
   dependencies:
-    "@peculiar/asn1-x509": "npm:^3.2.0"
+    "@peculiar/asn1-x509": "npm:^3.3.0"
   peerDependencies:
-    "@peculiar/asn1-schema": ^3.2.0
-  checksum: 10c0/ebcf7076c4a120b3969f3d81caf5f15fd79b64cfcf8d43897610d01a2b6b96af0fac6217174b5efefc91531529008b92c94569174d09a369743b27378612f04e
+    "@peculiar/asn1-schema": ^3.3.0
+  checksum: 10c0/6cef7ff33ebc61af3193afef96917b7daa58064025eeaae5810e83c7626ff0a11de870add09f4fa4f177650e1c26f553ed1eb9f5dc0ce230ee0326f962f480f6
   languageName: node
   linkType: hard
 
 "@peculiar/asn1-pkcs9@npm:^3.0.0":
-  version: 3.2.0
-  resolution: "@peculiar/asn1-pkcs9@npm:3.2.0"
+  version: 3.3.0
+  resolution: "@peculiar/asn1-pkcs9@npm:3.3.0"
   dependencies:
-    "@peculiar/asn1-cms": "npm:^3.2.0"
-    "@peculiar/asn1-pfx": "npm:^3.2.0"
-    "@peculiar/asn1-pkcs8": "npm:^3.2.0"
-    "@peculiar/asn1-x509": "npm:^3.2.0"
-    "@peculiar/asn1-x509-attr": "npm:^3.2.0"
+    "@peculiar/asn1-cms": "npm:^3.3.0"
+    "@peculiar/asn1-pfx": "npm:^3.3.0"
+    "@peculiar/asn1-pkcs8": "npm:^3.3.0"
+    "@peculiar/asn1-x509": "npm:^3.3.0"
+    "@peculiar/asn1-x509-attr": "npm:^3.3.0"
   peerDependencies:
-    "@peculiar/asn1-schema": ^3.2.0
-  checksum: 10c0/0b9ec49b8cb5626918e213388920dfe683510faf9b6f97e947cd288989ab2a1a4c9b3316c620b10be8f8efdd7d660f203f8099e62c22662ffeaff2d2ccb320e0
+    "@peculiar/asn1-schema": ^3.3.0
+  checksum: 10c0/ac2d797c3bb04b4b582885deb02d794ffe8f00bb375304f20bb48b9d8c462c379ac6c910c4a4c37b1a2c62575ea0d95af451ef4f11bcfff41c95b3398e921ac4
   languageName: node
   linkType: hard
 
-"@peculiar/asn1-rsa@npm:^3.0.0, @peculiar/asn1-rsa@npm:^3.2.0":
-  version: 3.2.0
-  resolution: "@peculiar/asn1-rsa@npm:3.2.0"
+"@peculiar/asn1-rsa@npm:^3.0.0, @peculiar/asn1-rsa@npm:^3.3.0":
+  version: 3.3.0
+  resolution: "@peculiar/asn1-rsa@npm:3.3.0"
   dependencies:
-    "@peculiar/asn1-x509": "npm:^3.2.0"
+    "@peculiar/asn1-x509": "npm:^3.3.0"
   peerDependencies:
-    "@peculiar/asn1-schema": ^3.2.0
-  checksum: 10c0/7a9a46ac7c9f3e7825861e5aa16df5499debddee7d006d2254163d6f207d92d15606047bca8749c5d17e8b6a32fd9bdb96a50e3cdf29d3bba02c8a28690cbf6e
+    "@peculiar/asn1-schema": ^3.3.0
+  checksum: 10c0/7b62cff1483e56ba82bcf5badaf5cafd11580c6e2bead430ffb296e5b98ecf669cff2c43fce36945d9f7e36ce4cfff20b3cade212e2c2eb9b3e44cc1ac732630
   languageName: node
   linkType: hard
 
-"@peculiar/asn1-schema@npm:3.2.0":
-  version: 3.2.0
-  resolution: "@peculiar/asn1-schema@npm:3.2.0"
+"@peculiar/asn1-schema@npm:3.3.0":
+  version: 3.3.0
+  resolution: "@peculiar/asn1-schema@npm:3.3.0"
   dependencies:
-    "@peculiar/utils": "npm:^4.1.0"
+    "@peculiar/utils": "npm:^4.2.0"
   peerDependencies:
     asn1js: ^4.0.0
-  checksum: 10c0/5b58bf6b302ffc009514d9dd1cc62c6ece6c5132aaa94b1891ddf9804f5c46479147299bc1894440c066f060642f01f497df4d19e6442d536024d8e6ecdce5af
+  checksum: 10c0/9d729b3890f7da3e47e32a630ec2234f97207748341926edae80e18127bd8d7a12971a58f6e2e786a552ad5b8fab18acf3ace7ee654c567f929400c8c59f67ba
   languageName: node
   linkType: hard
 
-"@peculiar/asn1-x509-attr@npm:^3.2.0":
-  version: 3.2.0
-  resolution: "@peculiar/asn1-x509-attr@npm:3.2.0"
+"@peculiar/asn1-x509-attr@npm:^3.3.0":
+  version: 3.3.0
+  resolution: "@peculiar/asn1-x509-attr@npm:3.3.0"
   dependencies:
-    "@peculiar/asn1-x509": "npm:^3.2.0"
+    "@peculiar/asn1-x509": "npm:^3.3.0"
   peerDependencies:
-    "@peculiar/asn1-schema": ^3.2.0
-  checksum: 10c0/c48fb29f69e010fc86264423386b9ea01c6645d19716e7d966a1190232c6882ba0562249e3439402212d888b180306c90b5a3ee62b77397f0c97da2307506a9f
+    "@peculiar/asn1-schema": ^3.3.0
+  checksum: 10c0/5820f1f55caf103227eae8306a9880705528d4559b7ceed57a288467d7152f44fb3d4f19201eca4a6ba9fe1cd569a85ec0b4e654279b8845dfaf67e853811236
   languageName: node
   linkType: hard
 
 "@peculiar/asn1-x509-post-quantum@npm:^3.0.0":
-  version: 3.2.0
-  resolution: "@peculiar/asn1-x509-post-quantum@npm:3.2.0"
+  version: 3.3.0
+  resolution: "@peculiar/asn1-x509-post-quantum@npm:3.3.0"
   dependencies:
-    "@peculiar/asn1-asym-key": "npm:^3.2.0"
-    "@peculiar/asn1-x509": "npm:^3.2.0"
+    "@peculiar/asn1-asym-key": "npm:^3.3.0"
+    "@peculiar/asn1-x509": "npm:^3.3.0"
   peerDependencies:
-    "@peculiar/asn1-schema": ^3.2.0
-  checksum: 10c0/9103f47a1da84902b24cfabc1995d50fc4d7d8dcc1cc477938f153b7f325724ea19aa106a897521338e0d1a86597ac065c97c9cfadc6771c2bc82e9bbc9604e0
+    "@peculiar/asn1-schema": ^3.3.0
+  checksum: 10c0/cff7845a7d47a905a774087334dc9942f1db5b997dc9a72b4812ad48af2ad622fb4118d988573cba2b550ad6ea0d472b486accc31aaefc8129bf6a4f252f614f
   languageName: node
   linkType: hard
 
-"@peculiar/asn1-x509@npm:3.2.0, @peculiar/asn1-x509@npm:^3.0.0, @peculiar/asn1-x509@npm:^3.2.0":
-  version: 3.2.0
-  resolution: "@peculiar/asn1-x509@npm:3.2.0"
+"@peculiar/asn1-x509@npm:3.3.0, @peculiar/asn1-x509@npm:^3.0.0, @peculiar/asn1-x509@npm:^3.3.0":
+  version: 3.3.0
+  resolution: "@peculiar/asn1-x509@npm:3.3.0"
   dependencies:
-    "@peculiar/utils": "npm:^4.1.0"
+    "@peculiar/utils": "npm:^4.2.0"
   peerDependencies:
-    "@peculiar/asn1-schema": ^3.2.0
+    "@peculiar/asn1-schema": ^3.3.0
     asn1js: ^4.0.0
-  checksum: 10c0/f35d10d311cc20407d8a1a512bc320be5574cbca11b04cabf7299f2a8d5dab1ac9b2317d7c8bf1a825e762e037eec10f3cdfab3126b1671f61dc126289b12574
+  checksum: 10c0/6657c66a00d5d3bf03b84871c9bc4da4755ecbe8b05f2522a6b773b04f3fd24143ec00d80e510cd2714af5619928b221c876776b329e8e21ab5a83856f125131
   languageName: node
   linkType: hard
 
-"@peculiar/utils@npm:^4.1.0":
-  version: 4.1.2
-  resolution: "@peculiar/utils@npm:4.1.2"
-  checksum: 10c0/3a7853d851b99adf17edff68bbf4e99ad97c2878d543cc19e098f79f3eaee93db1aeb0bc7a8ebda49c4298434e4bd88f91da4e4dbe47e74ee181a19359de9e96
+"@peculiar/utils@npm:^4.1.0, @peculiar/utils@npm:^4.1.2, @peculiar/utils@npm:^4.2.0":
+  version: 4.2.0
+  resolution: "@peculiar/utils@npm:4.2.0"
+  checksum: 10c0/b7cacdaef8da577742f31d1f8a5bcd811adaecae159a5a171ce83a1ce47dd629bbe18d3aea3681de7c71b41a404796604e76f0b464baab618935bc6ba7063ee0
   languageName: node
   linkType: hard
 
-"@peculiar/x509@npm:3.1.0":
-  version: 3.1.0
-  resolution: "@peculiar/x509@npm:3.1.0"
+"@peculiar/x509@npm:3.1.1":
+  version: 3.1.1
+  resolution: "@peculiar/x509@npm:3.1.1"
   dependencies:
     "@peculiar/asn1-cms": "npm:^3.0.0"
     "@peculiar/asn1-csr": "npm:^3.0.0"
@@ -347,11 +347,11 @@ __metadata:
     "@peculiar/asn1-rsa": "npm:^3.0.0"
     "@peculiar/asn1-x509": "npm:^3.0.0"
     "@peculiar/asn1-x509-post-quantum": "npm:^3.0.0"
-    "@peculiar/utils": "npm:^4.1.0"
+    "@peculiar/utils": "npm:^4.1.2"
     tsyringe: "npm:^4.10.0"
   peerDependencies:
     "@peculiar/asn1-schema": ^3.0.0
-  checksum: 10c0/4f2f07555f236ae6567a97fd7739489acc8c57f6351dd5fa9fcc8ecb3b35b0b21dc169c8f74391256733720f9ac8eb89611ca05365e6f1b47e35e5bee431adc2
+  checksum: 10c0/5766225a0975098ed9656724927e1c7e4feaaabc9797fc0bd610781f242916a7f5099c41dc0ed15059895acbb83f8945936e74f586f41462331020e1546b2977
   languageName: node
   linkType: hard
 
@@ -359,15 +359,15 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@tinypki/tinypki-csr@workspace:."
   dependencies:
-    "@peculiar/asn1-cms": "npm:3.2.0"
-    "@peculiar/asn1-pfx": "npm:3.2.0"
-    "@peculiar/asn1-pkcs8": "npm:3.2.0"
-    "@peculiar/asn1-schema": "npm:3.2.0"
-    "@peculiar/asn1-x509": "npm:3.2.0"
-    "@peculiar/x509": "npm:3.1.0"
+    "@peculiar/asn1-cms": "npm:3.3.0"
+    "@peculiar/asn1-pfx": "npm:3.3.0"
+    "@peculiar/asn1-pkcs8": "npm:3.3.0"
+    "@peculiar/asn1-schema": "npm:3.3.0"
+    "@peculiar/asn1-x509": "npm:3.3.0"
+    "@peculiar/x509": "npm:3.1.1"
     asn1js: "npm:4.1.0"
     esbuild: "npm:^0.28.2"
-    node-forge: "npm:1.4.5"
+    node-forge: "npm:1.7.0"
     reflect-metadata: "npm:0.2.2"
     typescript: "npm:^7.1.2"
   languageName: unknown
@@ -618,10 +618,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"node-forge@npm:1.4.5":
-  version: 1.4.5
-  resolution: "node-forge@npm:1.4.5"
-  checksum: 10c0/aaa5fd994f1f576b300a51cae025a05a2e6af0ba7d9222c2e81e9ca17fb51cd055dde5f9cdd06275512f737370cf41efcac3d4848aafca491793aa7f80ac66f3
+"node-forge@npm:1.7.0":
+  version: 1.7.0
+  resolution: "node-forge@npm:1.7.0"
+  checksum: 10c0/ccdfc587c9df8b803acf63d0cfaf552ceda280bed83ad7c96a66e7168d7620bb97e0373f29b3fa8cd07c969ed7291afb312b2de21a15ef07934bf0ec757b5632
   languageName: node
   linkType: hard
 
