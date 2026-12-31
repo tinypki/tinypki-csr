@@ -2,6 +2,7 @@ import {bufferToBase64} from "../internal/bufferToBase64.js";
 import {checkKeyMatchesCertificate, parseCertificateChain} from "../internal/certificates.js";
 import {encodePKCS12, type PKCS12Algorithm} from "../internal/pkcs12.js";
 import {includeCurve} from "../internal/privateKey.js";
+import type {KeyPairAlgorithm} from "./algorithms.js";
 import {base64ToBuffer} from "./base64ToBuffer.js";
 
 type PEMString = string;
@@ -9,7 +10,7 @@ type Base64EncodedDER = string;
 
 export interface IGeneratePKCS12Params {
     /** the algorithm that the key pair was generated with */
-    algorithm: RsaHashedKeyGenParams | EcKeyGenParams | { name: "Ed25519" | "ML-DSA-44" | "ML-DSA-65" | "ML-DSA-87" }
+    algorithm: KeyPairAlgorithm
     certChainPEM: PEMString
     privKeyDERB64: Base64EncodedDER
     pkcs12Password: string

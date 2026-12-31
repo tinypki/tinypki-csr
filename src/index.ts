@@ -10,6 +10,7 @@
 // required by @peculiar/x509, has to be the first import
 import "reflect-metadata";
 
+import type {KeyPairAlgorithm, SigningAlgorithm} from "./api/algorithms.js";
 import type {IGenerateCSRParams} from "./api/generateCSR.js";
 import type {IGeneratePKCS12Params} from "./api/generatePKCS12.js";
 import type {IGenerateSelfSignedCertParams} from "./api/generateSelfSignedCert.js";
@@ -25,6 +26,8 @@ export type {
     IGenerateCSRParams,
     IGeneratePKCS12Params,
     IGenerateSelfSignedCertParams,
+    KeyPairAlgorithm,
+    SigningAlgorithm,
 };
 
 export {

@@ -15,12 +15,12 @@
  */
 
 interface ISavePKCS12BufferAsFileParams {
-    buffer: ArrayBuffer
+    buffer: ArrayBuffer | Uint8Array<ArrayBuffer>
     targetName: string
 }
 
 interface ISaveBufferAsFileParams {
-    buffer: ArrayBuffer
+    buffer: ArrayBuffer | Uint8Array<ArrayBuffer>
     targetName: string
     mimeType: string
 }
