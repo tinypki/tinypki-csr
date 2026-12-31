@@ -1,5 +1,6 @@
 import {AsnConvert} from "@peculiar/asn1-schema";
 import {Certificate, SubjectPublicKeyInfo} from "@peculiar/asn1-x509";
+import * as asn1js from "asn1js";
 
 import {base64ToBuffer} from "../api/base64ToBuffer.js";
 import type {Bytes} from "./legacyCrypto.js";
@@ -16,7 +17,14 @@ export function parseCertificateChain(pemChain: string): { der: Bytes; certifica
     return blocks.map(([, body], i) => {
         try {
             const der = base64ToBuffer(body.replace(/\s+/g, ""));
-            return {der, certificate: AsnConvert.parse(der, Certificate)};
+            const certificate = AsnConvert.parse(der, Certificate);
+
+            // the parser ignores it, but it would get into the file
+            if (asn1js.fromBER(der).offset !== der.length) {
+                throw new Error("there is other data after it");
+            }
+
+            return {der, certificate};
         } catch (e) {
             throw new TypeError(`Certificate number ${i + 1} in certChainPEM is invalid: ${(e as Error).message}`);
         }
