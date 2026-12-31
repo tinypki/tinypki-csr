@@ -24,7 +24,7 @@ yarn add @tinypki/tinypki-csr
 
 ### Single-file JavaScript bundle
 Suitable for usage on classic HTML5 web pages, without requiring any external dependencies.
-The entire bundle is approximately 285 kB.
+The entire bundle is approximately 305 kB.
 
 Download: **[tinypki-csr.js](https://github.com/tinypki/tinypki-csr/releases)**
 
