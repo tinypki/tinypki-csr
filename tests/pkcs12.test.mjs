@@ -188,6 +188,14 @@ test("PKCS#12: refuses anything but certificates", async () => {
     }
 });
 
+test("PKCS#12: refuses data after a certificate", async () => {
+    const enrolled = await enroll(lib, KEY_ALGORITHMS["ecdsa-p256"]);
+    const longer = (pem) => pem.replace(/(BEGIN CERTIFICATE-----)([^-]+)/, (_, begin, body) =>
+        `${begin}\n${Buffer.concat([Buffer.from(body, "base64"), Buffer.from([0])]).toString("base64")}\n`);
+    await assert.rejects(makePKCS12(lib, {...enrolled, certChainPEM: longer(enrolled.certChainPEM)}),
+        /number 1 in certChainPEM is invalid: there is other data after it/);
+});
+
 test("PKCS#12: refuses unknown algorithms", async () => {
     const enrolled = await enroll(lib, KEY_ALGORITHMS["ecdsa-p256"]);
 
