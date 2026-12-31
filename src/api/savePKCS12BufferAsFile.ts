@@ -35,12 +35,16 @@ function saveBufferAsFile({buffer, targetName, mimeType}: ISaveBufferAsFileParam
     downloadLink.download = targetName;
     downloadLink.innerHTML = "Download File";
 
-    downloadLink.href = window.URL.createObjectURL(pkcs12AsBlob);
+    const url = window.URL.createObjectURL(pkcs12AsBlob);
+    downloadLink.href = url;
     downloadLink.onclick = destroyClickedElement;
     downloadLink.style.display = "none";
     document.body.appendChild(downloadLink);
 
     downloadLink.click();
+
+    // otherwise the file, with the private key, would stay in memory until the page is closed; the download has to start before
+    setTimeout(() => window.URL.revokeObjectURL(url), 60_000);
 }
 
 export function savePKCS12BufferAsFile({buffer, targetName}: ISavePKCS12BufferAsFileParams) {
