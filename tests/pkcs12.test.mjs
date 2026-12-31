@@ -188,6 +188,27 @@ test("PKCS#12: refuses anything but certificates", async () => {
     }
 });
 
+test("PKCS#12: the friendly name is on the key and its certificate", async () => {
+    const enrolled = await enroll(lib, KEY_ALGORITHMS["ecdsa-p256"]);
+    const names = (file) => readPKCS12(file, PASSWORD).match(/friendlyName: .+/g);
+
+    for (const friendlyName of [undefined, null, ""]) {
+        assert.equal(names(await makePKCS12(lib, enrolled, {friendlyName})), null);
+    }
+
+    // shorter and longer than localKeyID, which changes their order
+    for (const friendlyName of ["a", "My certificate for the VPN of Example"]) {
+        const file = await makePKCS12(lib, enrolled, {friendlyName});
+        assertContains(file, enrolled);
+        assert.deepEqual(names(file), [`friendlyName: ${friendlyName}`, `friendlyName: ${friendlyName}`]);
+    }
+
+    // OpenSSL doesn't show other letters; the attributes aren't encrypted
+    const file = await makePKCS12(lib, enrolled, {friendlyName: "Zażółć 密码"});
+    const utf16 = Buffer.from("Zażółć 密码", "utf16le").swap16();
+    assert.equal(file.toString("latin1").split(utf16.toString("latin1")).length - 1, 2);
+});
+
 test("PKCS#12: refuses data after a certificate", async () => {
     const enrolled = await enroll(lib, KEY_ALGORITHMS["ecdsa-p256"]);
     const longer = (pem) => pem.replace(/(BEGIN CERTIFICATE-----)([^-]+)/, (_, begin, body) =>
