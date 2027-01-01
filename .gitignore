@@ -12,3 +12,6 @@ yarn-error.log*
 .vscode/*
 
 /dist
+/playground/node_modules
+/playground/.yarn/install-state.gz
+/playground/dist

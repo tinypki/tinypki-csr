@@ -41,6 +41,13 @@ jobs:
         run: |
           yarn test
 
+      - name: Build and test the playground
+        working-directory: playground
+        run: |
+          yarn
+          yarn build
+          yarn test
+
       - name: Run pack
         run: |
           yarn pack
