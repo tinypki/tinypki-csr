@@ -42,6 +42,6 @@ export {
     base64ToBuffer,
     savePKCS12BufferAsFile,
 
-    // helper for the demo purposes
+    // only for trying out generatePKCS12() without a CA
     generateSelfSignedCert,
 };
